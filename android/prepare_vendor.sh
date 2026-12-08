@@ -380,7 +380,7 @@ if [ "${COPY_NEEDED}" == "1" ]; then
   if [ -e "$system_dlkm_archive" ]; then
     mkdir -p "${ANDROID_KERNEL_OUT}/system_dlkm/"
     # Unzip the system_dlkm staging tar copied from kernel_platform to system_dlkm out directory
-    tar -xf "$system_dlkm_archive" -C "${ANDROID_KERNEL_OUT}/system_dlkm/"
+    tar -xmf "$system_dlkm_archive" -C "${ANDROID_KERNEL_OUT}/system_dlkm/"
   else
     echo "  WARNING!! No system_dlkm (second stage) modules found"
   fi
