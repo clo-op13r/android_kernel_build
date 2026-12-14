@@ -311,8 +311,7 @@ class DeviceTree(DeviceTreeInfo):
 		r = subprocess.run(["fdtget", "-p", self.filename, node],check=False, stdout=subprocess.PIPE,stderr= subprocess.DEVNULL)
 		if r.returncode != 0:
 			return []
-		out = r.stdout.decode("utf-8").strip()
-		return out.splitlines()[:-1]
+		return r.stdout.decode("utf-8").splitlines()
 
 
 	def get_prop(self, node, property, prop_type='i', check_output=True):
